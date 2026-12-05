@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
-import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
 
 class User {
   final int id;
@@ -33,7 +33,14 @@ class UserCreate {
   String name;
   String job;
   String? createdAt;
-  UserCreate({this.id, required this.name, required this.job, this.createdAt});
+
+  UserCreate({
+    this.id,
+    required this.name,
+    required this.job,
+    this.createdAt,
+  });
+
   Map<String, dynamic> toMap() {
     return {'name': name, 'job': job};
   }
@@ -43,6 +50,7 @@ class UserCreate {
     final jakartaTimeZone = tz.getLocation('Asia/Jakarta');
     final nowInJakarta = tz.TZDateTime.now(jakartaTimeZone);
     final result = DateFormat.yMd().add_jm().format(nowInJakarta);
+
     return UserCreate(
       id: data['id'],
       name: data['name'],
@@ -50,34 +58,9 @@ class UserCreate {
       createdAt: result,
     );
   }
+
   @override
   String toString() {
     return 'User={id=$id, name=$name, job=$job, createdAt=$createdAt}';
-  }
-}
-
-class UserUpdate {
-  String name;
-  String job;
-  String? updatedAt;
-
-  UserUpdate({required this.name, required this.job, this.updatedAt});
-
-  Map<String, dynamic> toMap() {
-    return {'name': name, 'job': job};
-  }
-
-  factory UserUpdate.fromJson(Map<String, dynamic> data) {
-    tz.initializeTimeZones();
-    final jakartaTimeZone = tz.getLocation('Asia/Jakarta');
-    final nowInJakarta = tz.TZDateTime.now(jakartaTimeZone);
-    final result = DateFormat.yMd().add_jm().format(nowInJakarta);
-
-    return UserUpdate(name: data['name'], job: data['job'], updatedAt: result);
-  }
-
-  @override
-  String toString() {
-    return 'User={name=$name, job=$job, updatedAt=$updatedAt}';
   }
 }

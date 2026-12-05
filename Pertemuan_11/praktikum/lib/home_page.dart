@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:praktikum/user.dart';
-
-import 'user_card.dart';
 import 'data_service.dart';
+import 'user.dart';
+import 'user_card.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -19,7 +18,6 @@ class _HomePageState extends State<HomePage> {
   String _result = '-';
   List<User> _users = [];
   UserCreate? usCreate;
-  UserUpdate? usUpdate;
 
   @override
   void dispose() {
@@ -94,13 +92,11 @@ class _HomePageState extends State<HomePage> {
                           name: _nameCtl.text,
                           job: _jobCtl.text,
                         );
-                        UserCreate? res = await _dataService.postUser(
-                          postModel,
-                        );
+                        UserCreate? res =
+                            await _dataService.postUser(postModel);
                         setState(() {
                           _result = res.toString();
                           usCreate = res;
-                          usUpdate = null;
                         });
                         _nameCtl.clear();
                         _jobCtl.clear();
@@ -116,18 +112,13 @@ class _HomePageState extends State<HomePage> {
                           displaySnackbar('Semua field harus diisi');
                           return;
                         }
-                        final putModel = UserUpdate(
-                          name: _nameCtl.text,
-                          job: _jobCtl.text,
-                        );
-                        UserUpdate? res = await _dataService.putUser(
+                        final res = await _dataService.putUser(
                           '3',
-                          putModel,
+                          _nameCtl.text,
+                          _jobCtl.text,
                         );
                         setState(() {
                           _result = res.toString();
-                          usUpdate = res;
-                          usCreate = null;
                         });
                         _nameCtl.clear();
                         _jobCtl.clear();
@@ -172,8 +163,6 @@ class _HomePageState extends State<HomePage> {
                       setState(() {
                         _result = '-';
                         _users.clear();
-                        usCreate = null;
-                        usUpdate = null;
                       });
                     },
                     child: const Text('Reset'),
@@ -228,8 +217,6 @@ class _HomePageState extends State<HomePage> {
       children: [
         if (usCreate != null)
           UserCard(usrCreate: usCreate!)
-        else if (usUpdate != null)
-          UserUpdateCard(usrUpdate: usUpdate!)
         else
           const Text('no data'),
       ],
